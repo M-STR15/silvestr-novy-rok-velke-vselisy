@@ -133,18 +133,17 @@ function build(){
   lim(()=>{const px=xz+4*s,u=.86*s;x.fillStyle=D;
    limb(px-1.8*u,fy-17*u,px-3*u,fy-4*u,3*u);limb(px+2*u,fy-17*u,px+3.4*u,fy-4*u,3*u);
    x.beginPath();x.ellipse(px-3.6*u,fy-1.4*u,3*u,1.4*u,0,0,7);x.fill();x.beginPath();x.ellipse(px+4.6*u,fy-1.4*u,3.2*u,1.4*u,0,0,7);x.fill();
-   waves.push({sx:px-5*u,sy:fy-45*u,ex:px-11.5*u,ey:fy-48*u,fl:9*u,w:2.8*u,ph:1.7,l:1});
-   x.beginPath();x.moveTo(px-2.2*u,fy-49*u);x.quadraticCurveTo(px-8.5*u,fy-47*u,px-8*u,fy-40*u);x.quadraticCurveTo(px-8.5*u,fy-30*u,px-12.5*u,fy-14*u);
-   x.quadraticCurveTo(px,fy-11.5*u,px+13*u,fy-14*u);x.quadraticCurveTo(px+9*u,fy-30*u,px+8.5*u,fy-40*u);x.quadraticCurveTo(px+8*u,fy-47*u,px+2.6*u,fy-49*u);x.closePath();rim();
-   x.fillStyle='#0c1226';x.fillRect(px-7.6*u,fy-31*u,15.6*u,1.6*u);x.fillStyle=D;
-   limb(px+5*u,fy-45*u,px+9.5*u,fy-35*u,3.1*u);limb(px+9.5*u,fy-35*u,px+13.8*u,fy-37*u,2.7*u);ell(px+14.4*u,fy-37.2*u,1.5*u,1.5*u);
-   ell(px+.2*u,fy-50*u,5.3*u,2.2*u);
-   x.fillRect(px-1*u,fy-52.6*u,3.3*u,3.4*u);
-   ell(px+.8*u,fy-55.8*u,4.1*u,4.8*u);ell(px+4.4*u,fy-55*u,1*u,1.4*u);
-   ell(px-3.6*u,fy-57.6*u,3.4*u,3.7*u);ell(px-5.5*u,fy-61.6*u,2.3*u,2.3*u)});
+   waves.push({sx:px-5.4*u,sy:fy-45*u,ex:px-10.6*u,ey:fy-48*u,fl:9*u,w:2.5*u,ph:1.7,l:1});
+   x.beginPath();x.moveTo(px-1.7*u,fy-48.6*u);x.quadraticCurveTo(px-4.2*u,fy-48.2*u,px-6.4*u,fy-46*u);x.quadraticCurveTo(px-6.2*u,fy-38*u,px-5.6*u,fy-31*u);x.quadraticCurveTo(px-6.5*u,fy-22*u,px-9.6*u,fy-14*u);
+   x.quadraticCurveTo(px,fy-12*u,px+9.8*u,fy-14*u);x.quadraticCurveTo(px+6.6*u,fy-22*u,px+5.6*u,fy-31*u);x.quadraticCurveTo(px+6.4*u,fy-38*u,px+6.2*u,fy-46*u);x.quadraticCurveTo(px+4.4*u,fy-48.2*u,px+2.4*u,fy-48.6*u);x.closePath();rim();
+   x.fillStyle='#0c1226';x.fillRect(px-5.6*u,fy-31*u,11.4*u,1.6*u);x.fillStyle=D;
+   limb(px+5.2*u,fy-45*u,px+8.6*u,fy-35*u,2.7*u);limb(px+8.6*u,fy-35*u,px+12.6*u,fy-37*u,2.4*u);ell(px+13.2*u,fy-37.2*u,1.4*u,1.4*u);
+   x.fillRect(px-1*u,fy-54*u,3*u,6*u);ell(px+.2*u,fy-49.4*u,4.2*u,1.9*u);
+   ell(px+.7*u,fy-57*u,3.9*u,4.8*u);
+   x.beginPath();x.moveTo(px+3.9*u,fy-59.4*u);x.quadraticCurveTo(px+1.4*u,fy-64.6*u,px-3.4*u,fy-62.2*u);x.quadraticCurveTo(px-7.4*u,fy-58.6*u,px-6.6*u,fy-50.4*u);x.quadraticCurveTo(px-6.2*u,fy-46.4*u,px-3.2*u,fy-47*u);x.quadraticCurveTo(px-3.4*u,fy-51*u,px-2.4*u,fy-55*u);x.quadraticCurveTo(px+.4*u,fy-56*u,px+3.2*u,fy-57.6*u);x.closePath();rim()});
   // yorkshirský teriér: dlouhá hedvábná srst, špičaté uši, drdůlek, vzpřímený ocas
   lim(()=>{const v=.8*s,dx=xz+54*s;
-   x.strokeStyle='rgba(235,220,190,.6)';x.lineWidth=Math.max(.6,.7*s);x.beginPath();x.moveTo(xz+19.5*s,fy-33*s);x.quadraticCurveTo(xz+38*s,fy-22*s,dx+4.6*v,fy-11*v);x.stroke();
+   x.strokeStyle='rgba(235,220,190,.6)';x.lineWidth=Math.max(.6,.7*s);x.beginPath();x.moveTo(xz+15.8*s,fy-32.2*s);x.quadraticCurveTo(xz+38*s,fy-22*s,dx+4.6*v,fy-11*v);x.stroke();
    x.fillStyle='#161d33';x.strokeStyle='rgba(215,170,105,.65)';x.lineWidth=Math.max(.7,.8*s);
    x.beginPath();x.moveTo(dx-8*v,fy-9*v);x.quadraticCurveTo(dx-8.6*v,fy-14*v,dx-3*v,fy-13.5*v);x.quadraticCurveTo(dx+3*v,fy-14*v,dx+5.5*v,fy-13*v);x.lineTo(dx+6*v,fy-9*v);
    x.quadraticCurveTo(dx+7*v,fy-4*v,dx+5.5*v,fy-1*v);for(let k=0;k<5;k++)x.quadraticCurveTo(dx+(4-k*2.6)*v,fy-3.4*v,dx+(2.8-k*2.6)*v,fy-.6*v);
