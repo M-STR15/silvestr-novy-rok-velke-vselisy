@@ -279,7 +279,7 @@ function tick(){
  if(ms<=0){startFinale();return}
  const s=Math.floor(ms/1000),d=Math.floor(s/86400),p=n=>String(n).padStart(2,'0');
  if(s<=10){cdEl.className='ui bot last';cdEl.textContent=s;sfxTick();return}
- cdEl.className='ui bot';cdEl.textContent=`Do nového roku zbývá ${d} d ${p(Math.floor(s%86400/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`}
+ cdEl.className='ui bot';cdEl.textContent=`Do nového roku zbývá ${d?d+" d ":""}${p(Math.floor(s%86400/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`}
 addEventListener('resize',build);
 build();nextWish();wishTimer=setInterval(nextWish,5500);tick();setInterval(tick,1000);
 for(let i=0;i<4;i++)setTimeout(()=>launch(W*(.2+i*.2),rnd(H*.15,H*.4)),i*350);
