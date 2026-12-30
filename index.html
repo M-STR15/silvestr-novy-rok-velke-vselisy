@@ -113,6 +113,38 @@ function build(){
  for(let fx2=xz-172*s;fx2<=xz+172*s;fx2+=11*s){x.fillRect(fx2,hz+6*s,2.2*s,16*s);x.fillStyle='rgba(225,236,255,.7)';x.fillRect(fx2,hz+5*s,2.2*s,2*s);x.fillStyle=col2}
  for(let lx=60*s;lx<W;lx+=130*s){x.fillStyle='#04060f';x.fillRect(lx,hz-24*s,1.8*s,26*s);x.fillStyle='rgba(255,225,170,.95)';x.fillRect(lx-1.5*s,hz-27*s,5*s,4*s);glows.push([lx+.9*s,hz-25*s,34*s,.8]);glows.push([lx+.9*s,hz+8*s,46*s,.22])}
  x.globalCompositeOperation='lighter';for(const g of glows){x.globalAlpha=g[3];x.drawImage(spark,g[0]-g[2],g[1]-g[2],g[2]*2,g[2]*2)}x.globalAlpha=1;x.globalCompositeOperation='source-over';
+ {const D='#04060f',R='rgba(255,205,140,.4)',fy=hz+58*s;
+  function lim(fn){x.save();x.lineJoin='round';x.lineCap='round';fn();x.restore()}
+  function fillRim(){x.fill();x.strokeStyle=R;x.lineWidth=Math.max(.7,.8*s);x.stroke()}
+  function limb(x1,y1,x2,y2,w){x.strokeStyle=D;x.lineWidth=w;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke()}
+  // starší pán (bez vousů, v kšiltovce, s holí)
+  lim(()=>{const px=xz-34*s,u=.9*s;x.fillStyle=D;
+   limb(px-2.6*u,fy-24*u,px-3*u,fy-1*u,4.4*u);limb(px+2.6*u,fy-24*u,px+3.4*u,fy-1*u,4.4*u);
+   x.fillRect(px-6*u,fy-2*u,6*u,2*u);x.fillRect(px+.5*u,fy-2*u,6.5*u,2*u);
+   x.beginPath();x.moveTo(px-7.5*u,fy-47*u);x.quadraticCurveTo(px,fy-51*u,px+8*u,fy-46*u);x.lineTo(px+9*u,fy-21*u);x.lineTo(px-9*u,fy-21*u);x.closePath();fillRim();
+   limb(px+6*u,fy-44*u,px+10*u,fy-28*u,4*u);limb(px+10*u,fy-28*u,px+13*u,fy-27*u,3.4*u);limb(px+13.6*u,fy-30*u,px+15*u,fy,1.5*u);
+   x.fillStyle=D;x.beginPath();x.arc(px+1.5*u,fy-55*u,4.9*u,0,7);fillRect2();function fillRect2(){fillRim()}
+   x.beginPath();x.ellipse(px+1.5*u,fy-58.6*u,5.3*u,2.4*u,0,Math.PI,0);x.fill();x.beginPath();x.moveTo(px+4*u,fy-58*u);x.lineTo(px+9.5*u,fy-57*u);x.lineTo(px+4.5*u,fy-56*u);x.fill();
+   x.fillRect(px-.4*u,fy-51*u,3.8*u,3*u)});
+  // paní (účes s drdolem, kabát, vodítko)
+  lim(()=>{const px=xz+4*s,u=.86*s;x.fillStyle=D;
+   limb(px-2.2*u,fy-20*u,px-2.4*u,fy-1*u,3.6*u);limb(px+2.2*u,fy-20*u,px+2.6*u,fy-1*u,3.6*u);
+   x.fillRect(px-5*u,fy-2*u,5*u,2*u);x.fillRect(px+.2*u,fy-2*u,5.5*u,2*u);
+   x.beginPath();x.moveTo(px-6.5*u,fy-47*u);x.quadraticCurveTo(px,fy-50*u,px+7*u,fy-47*u);x.lineTo(px+12*u,fy-15*u);x.lineTo(px-12*u,fy-15*u);x.closePath();fillRim();
+   limb(px+5.5*u,fy-44*u,px+9*u,fy-33*u,3.6*u);limb(px+9*u,fy-33*u,px+13*u,fy-36*u,3*u);
+   x.beginPath();x.arc(px+.5*u,fy-55*u,4.6*u,0,7);fillRim();x.beginPath();x.arc(px-4*u,fy-58*u,3*u,0,7);x.fill();
+   x.fillRect(px-.8*u,fy-51*u,3.2*u,3*u)});
+  // yorkshirský teriér na vodítku
+  lim(()=>{const v=.8*s,dx=xz+52*s;
+   x.strokeStyle='rgba(235,220,190,.55)';x.lineWidth=Math.max(.6,.7*s);x.beginPath();x.moveTo(xz+17.5*s,fy-31*s);x.quadraticCurveTo(xz+36*s,fy-18*s,dx+4*v,fy-10*v);x.stroke();
+   x.fillStyle='#161d33';x.strokeStyle='rgba(215,170,105,.6)';x.lineWidth=Math.max(.7,.8*s);
+   x.beginPath();x.ellipse(dx,fy-8*v,7*v,3.8*v,0,0,7);fillRim();
+   x.beginPath();x.moveTo(dx-6.5*v,fy-8*v);x.lineTo(dx-7*v,fy-1*v);x.lineTo(dx+6*v,fy-1*v);x.lineTo(dx+5.5*v,fy-8*v);x.closePath();fillRim();
+   x.beginPath();x.moveTo(dx-6.5*v,fy-9*v);x.quadraticCurveTo(dx-11*v,fy-14*v,dx-9*v,fy-17*v);x.quadraticCurveTo(dx-7*v,fy-13*v,dx-5*v,fy-10*v);x.fill();
+   x.beginPath();x.arc(dx+7.5*v,fy-12*v,3.4*v,0,7);fillRim();
+   x.beginPath();x.moveTo(dx+5.5*v,fy-14.5*v);x.lineTo(dx+5.6*v,fy-19*v);x.lineTo(dx+8*v,fy-15*v);x.fill();x.beginPath();x.moveTo(dx+8.6*v,fy-14.8*v);x.lineTo(dx+10.2*v,fy-18.6*v);x.lineTo(dx+10.8*v,fy-13.5*v);x.fill();
+   x.fillRect(dx+3*v,fy-2*v,1.8*v,2*v)});
+ }
  fx.clearRect(0,0,W,H);parts=[];rockets=[];
 }
 let ac,master,rev,bus,pf,noiseB,muted=false,lastBoom=0,nextChord=0,nextBell=0,ci=0;
