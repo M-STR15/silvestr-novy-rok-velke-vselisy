@@ -120,12 +120,12 @@ function build(){
   const ell=(cx,cy,rx,ry,r)=>{x.beginPath();x.ellipse(cx,cy,rx,ry,r||0,0,7);rim()};
   // starší pán: klidná chůze, mírně shrbený, kšiltovka, kabát, bez vousů, bez hole
   lim(()=>{const px=xz-34*s,u=.9*s;x.fillStyle=D;
-   limb(px-1.5*u,fy-21*u,px-5*u,fy-3*u,4.2*u);limb(px+2*u,fy-21*u,px+4.6*u,fy-3*u,4.2*u);
+   limb(px-1.3*u,fy-21*u,px-4.6*u,fy-3*u,3.4*u);limb(px+1.8*u,fy-21*u,px+4.2*u,fy-3*u,3.4*u);
    x.beginPath();x.ellipse(px-5.6*u,fy-1.2*u,3.2*u,1.5*u,0,0,7);x.fill();x.beginPath();x.ellipse(px+6*u,fy-1.2*u,3.6*u,1.5*u,0,0,7);x.fill();
-   limb(px-6.5*u,fy-44*u,px-8.2*u,fy-27*u,3.6*u);ell(px-8.4*u,fy-25*u,1.6*u,2*u);
-   x.beginPath();x.moveTo(px-2.5*u,fy-50*u);x.quadraticCurveTo(px-10.5*u,fy-47*u,px-10*u,fy-38*u);x.quadraticCurveTo(px-11*u,fy-28*u,px-9.5*u,fy-19*u);
-   x.lineTo(px+10*u,fy-19*u);x.quadraticCurveTo(px+11*u,fy-30*u,px+9.5*u,fy-40*u);x.quadraticCurveTo(px+9*u,fy-47*u,px+3.5*u,fy-50*u);x.closePath();rim();
-   waves.push({sx:px+6*u,sy:fy-45*u,ex:px+12.5*u,ey:fy-49*u,fl:10*u,w:3.1*u,ph:0});
+   limb(px-5.6*u,fy-45*u,px-7.2*u,fy-27*u,2.8*u);ell(px-7.4*u,fy-25*u,1.4*u,1.9*u);
+   x.beginPath();x.moveTo(px-2.5*u,fy-50*u);x.quadraticCurveTo(px-8*u,fy-48.5*u,px-6.8*u,fy-39*u);x.quadraticCurveTo(px-7.2*u,fy-29*u,px-6.6*u,fy-19*u);
+   x.lineTo(px+7*u,fy-19*u);x.quadraticCurveTo(px+7.2*u,fy-30*u,px+6.6*u,fy-40*u);x.quadraticCurveTo(px+6.4*u,fy-47.5*u,px+3*u,fy-50*u);x.closePath();rim();
+   waves.push({sx:px+5*u,sy:fy-45.5*u,ex:px+11*u,ey:fy-49*u,fl:10*u,w:2.7*u,ph:0});
    x.fillStyle='#0c1226';x.beginPath();x.moveTo(px+1*u,fy-50*u);x.lineTo(px+3.4*u,fy-50*u);x.lineTo(px+4.6*u,fy-40*u);x.lineTo(px+2.6*u,fy-30*u);x.closePath();x.fill();x.fillStyle=D;
    x.fillRect(px-.3*u,fy-52*u,4.2*u,3.6*u);
    ell(px+2.3*u,fy-55.8*u,4.3*u,5*u);ell(px+6.2*u,fy-55*u,1.2*u,1.6*u);ell(px-1.6*u,fy-55*u,1*u,1.7*u);});
