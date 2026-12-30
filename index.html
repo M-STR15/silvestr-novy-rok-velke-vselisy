@@ -30,9 +30,10 @@ h1{margin:0;font-weight:400;font-style:italic;font-size:clamp(28px,5.5vw,58px);l
 .dots .on b{animation:fillb 5.5s linear forwards}
 @keyframes fillb{to{transform:scaleX(1)}}
 .wish{margin:.5em 0 0;font-size:clamp(15px,2.3vw,24px);opacity:1;transition:opacity .3s,transform .3s;min-height:1.4em;color:#f3dcae}
-.bot{top:50%;transform:translateY(-50%);font-size:clamp(20px,4vw,42px);color:#fdf3dc;letter-spacing:.05em;text-shadow:0 0 22px rgba(247,201,72,.45),0 2px 18px rgba(0,0,0,.8);font-variant-numeric:tabular-nums}
+.bot{top:62%;transform:translateY(-50%);font-size:clamp(20px,4vw,42px);color:#fdf3dc;letter-spacing:.05em;text-shadow:0 0 22px rgba(247,201,72,.45),0 2px 18px rgba(0,0,0,.8);font-variant-numeric:tabular-nums}
 .erb{width:clamp(40px,8vh,64px);height:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));margin-bottom:.5em}
 .place{font-size:clamp(12px,2vw,17px);letter-spacing:.35em;text-transform:uppercase;color:#f3dcae;margin:0 0 .6em;padding-left:.35em}
+.tm{white-space:nowrap}.c{display:inline-block;width:.64em;text-align:center;font-style:normal;letter-spacing:0}.c.k{width:.34em}
 .warm .bot{display:none}
 .snd{position:absolute;right:14px;bottom:14px;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(253,243,220,.45);background:rgba(10,14,34,.55);color:#fdf3dc;cursor:pointer;opacity:.6;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
 .snd:hover{opacity:1}.snd:focus-visible{outline:2px solid #f7c948;outline-offset:2px}
@@ -279,7 +280,8 @@ function tick(){
  if(ms<=0){startFinale();return}
  const s=Math.floor(ms/1000),d=Math.floor(s/86400),p=n=>String(n).padStart(2,'0');
  if(s<=10){cdEl.className='ui bot last';cdEl.textContent=s;sfxTick();return}
- cdEl.className='ui bot';cdEl.textContent=`Do nového roku zbývá ${d?d+" d ":""}${p(Math.floor(s%86400/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`}
+ cdEl.className='ui bot';const tm=`${d?d+" d ":""}${p(Math.floor(s%86400/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`;
+ cdEl.innerHTML='Do nového roku zbývá <span class="tm">'+[...tm].map(c=>c===':'?'<i class="c k">:</i>':c===' '?'<i class="c k"> </i>':c==='d'?'<i class="c">d</i>':'<i class="c">'+c+'</i>').join('')+'</span>';cdEl.setAttribute('aria-label','Do nového roku zbývá '+tm)}
 addEventListener('resize',build);
 build();nextWish();wishTimer=setInterval(nextWish,5500);tick();setInterval(tick,1000);
 for(let i=0;i<4;i++)setTimeout(()=>launch(W*(.2+i*.2),rnd(H*.15,H*.4)),i*350);
